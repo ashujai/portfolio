@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#FAF8F5;color:#1a1a1a;line-height:1.6}
+:root{--cream:#FAF8F5;--warm:#F2EDE6;--rust:#C45C3A;--rust-light:#F0D4CB;--dark:#1C1C1A;--mid:#4A4A46;--muted:#8A8A84;--border:#E0D8CF}
+nav{position:sticky;top:0;background:rgba(250,248,245,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;z-index:100}
+.nav-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:500;color:var(--dark)}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{font-size:0.8rem;color:var(--muted);text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--rust)}
+section{max-width:800px;margin:0 auto;padding:5rem 2rem}
+.hero{padding-top:6rem;padding-bottom:4rem}
+.eyebrow{font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--rust);margin-bottom:1.2rem}
+h1{font-family:'Playfair Display',serif;font-size:3.2rem;font-weight:400;line-height:1.15;color:var(--dark);margin-bottom:1.2rem}
+h1 em{font-style:italic;color:var(--rust)}
+.hero-sub{font-size:1rem;color:var(--mid);max-width:480px;line-height:1.75;margin-bottom:2.5rem}
+.stats{display:flex;gap:2.5rem;margin-bottom:3rem}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:500;color:var(--dark)}
+.stat-label{font-size:0.72rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-top:0.1rem}
+.btn-row{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--rust);color:#fff;padding:0.75rem 1.75rem;border:none;border-radius:2px;font-size:0.85rem;font-family:'Inter',sans-serif;letter-spacing:0.05em;cursor:pointer;transition:background 0.2s;text-decoration:none;display:inline-block}
+.btn-primary:hover{background:#A84D2F}
+.btn-outline{background:transparent;color:var(--dark);padding:0.75rem 1.75rem;border:1px solid var(--border);border-radius:2px;font-size:0.85rem;font-family:'Inter',sans-serif;letter-spacing:0.05em;cursor:pointer;transition:all 0.2s}
+.btn-outline:hover{border-color:var(--rust);color:var(--rust)}
+.divider{height:1px;background:var(--border);max-width:800px;margin:0 auto}
+h2{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:400;color:var(--dark);margin-bottom:0.5rem}
+.section-intro{font-size:0.9rem;color:var(--muted);max-width:400px;margin-bottom:3rem;line-height:1.7}
+.philosophy-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.phil-card{background:#fff;border:1px solid var(--border);border-radius:4px;padding:1.5rem}
+.phil-icon{font-size:1.2rem;color:var(--rust);margin-bottom:0.8rem}
+.phil-title{font-size:0.85rem;font-weight:600;color:var(--dark);margin-bottom:0.4rem;text-transform:uppercase;letter-spacing:0.06em}
+.phil-text{font-size:0.82rem;color:var(--mid);line-height:1.65}
+.highlight-box{background:var(--rust-light);border-left:3px solid var(--rust);padding:1rem 1.25rem;border-radius:0 4px 4px 0;margin-top:1.5rem;font-size:0.85rem;color:var(--dark);font-style:italic;line-height:1.6}
+.skills-table{width:100%;margin-top:1rem}
+.skill-row{display:grid;grid-template-columns:160px 1fr auto;gap:1rem;align-items:center;padding:0.75rem 0;border-bottom:1px solid var(--border)}
+.skill-row:last-child{border-bottom:none}
+.skill-name{font-size:0.82rem;color:var(--mid);font-weight:500}
+.skill-bar-wrap{height:4px;background:var(--warm);border-radius:2px}
+.skill-bar{height:4px;background:var(--rust);border-radius:2px}
+.skill-label{font-size:0.72rem;color:var(--muted);white-space:nowrap}
+.projects-grid{display:grid;gap:1.5rem}
+.project-card{background:#fff;border:1px solid var(--border);border-radius:4px;padding:1.75rem;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:start}
+.proj-tag{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--rust);margin-bottom:0.5rem}
+.proj-title{font-size:1rem;font-weight:600;color:var(--dark);margin-bottom:0.4rem}
+.proj-desc{font-size:0.82rem;color:var(--mid);line-height:1.65}
+.proj-tags{display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.75rem}
+.tag{background:var(--warm);color:var(--mid);font-size:0.7rem;padding:0.2rem 0.6rem;border-radius:2px}
+.proj-icon{width:40px;height:40px;background:var(--rust-light);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--rust);font-size:1.1rem}
+.exp-item{padding:1.5rem 0;border-bottom:1px solid var(--border)}
+.exp-item:first-child{padding-top:0}
+.exp-item:last-child{border-bottom:none}
+.exp-header{display:grid;grid-template-columns:1fr auto;gap:1rem}
+.exp-role{font-size:0.95rem;font-weight:600;color:var(--dark)}
+.exp-company{font-size:0.85rem;color:var(--rust);margin-top:0.2rem}
+.exp-date{font-size:0.75rem;color:var(--muted);white-space:nowrap;margin-top:0.25rem;text-align:right}
+.exp-duration{font-size:0.7rem;background:var(--rust-light);color:var(--rust);padding:0.15rem 0.5rem;border-radius:2px;margin-top:0.3rem;display:inline-block}
+.exp-desc{font-size:0.82rem;color:var(--mid);line-height:1.65;margin-top:0.6rem}
+.cta-box{background:var(--dark);border-radius:4px;padding:3rem;text-align:center}
+.cta-box h2{color:#FAF8F5;margin-bottom:0.75rem}
+.cta-box p{color:#a0a09a;font-size:0.9rem;margin-bottom:2rem}
+.contact-links{display:flex;justify-content:center;gap:2rem;margin-top:1rem;flex-wrap:wrap}
+.contact-link{color:#a0a09a;font-size:0.85rem;text-decoration:none;display:flex;align-items:center;gap:0.5rem;transition:color 0.2s;padding:0.5rem 1rem;border:1px solid #3a3a36;border-radius:2px}
+.contact-link:hover{color:#fff;border-color:#fff}
+footer{text-align:center;padding:2rem;font-size:0.75rem;color:var(--muted);border-top:1px solid var(--border)}
+@media(max-width:600px){h1{font-size:2.2rem}.philosophy-grid{grid-template-columns:1fr}.project-card{grid-template-columns:1fr}.stats{gap:1.5rem}}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Ashish Jaiswal</span>
+  <div class="nav-links">
+    <a href="#philosophy">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="eyebrow">AWS Cloud Engineer · 1 Year Experience</div>
+  <h1>Building cloud that<br><em>scales with you.</em></h1>
+  <p class="hero-sub">AWS Cloud Engineer with 1 year of hands-on experience at ITDose. Passionate about cloud infrastructure, automation, and building reliable systems that just work.</p>
+  <div class="stats">
+    <div><div class="stat-num">1</div><div class="stat-label">Year experience</div></div>
+    <div><div class="stat-num">5+</div><div class="stat-label">Projects done</div></div>
+    <div><div class="stat-num">100%</div><div class="stat-label">Dedication</div></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View my work</button>
+    <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Let's talk</button>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="philosophy">
+  <div class="eyebrow">About me</div>
+  <h2>How I think about work</h2>
+  <p class="section-intro">Good infrastructure is invisible — it just scales. I care about reliability, security, and efficiency.</p>
+  <div class="philosophy-grid">
+    <div class="phil-card">
+      <div class="phil-icon"><i class="ti ti-cloud" aria-hidden="true"></i></div>
+      <div class="phil-title">Cloud first</div>
+      <p class="phil-text">I design and deploy on AWS with a focus on scalability, cost efficiency, and high availability from day one.</p>
+    </div>
+    <div class="phil-card">
+      <div class="phil-icon"><i class="ti ti-shield-check" aria-hidden="true"></i></div>
+      <div class="phil-title">Security minded</div>
+      <p class="phil-text">Every deployment follows least-privilege principles. Security is not a layer — it's baked in from the start.</p>
+    </div>
+    <div class="phil-card">
+      <div class="phil-icon"><i class="ti ti-rocket" aria-hidden="true"></i></div>
+      <div class="phil-title">Always learning</div>
+      <p class="phil-text">Cloud evolves fast. I stay current with AWS services, best practices, and new certifications.</p>
+    </div>
+    <div class="phil-card">
+      <div class="phil-icon"><i class="ti ti-users" aria-hidden="true"></i></div>
+      <div class="phil-title">Team first</div>
+      <p class="phil-text">The best systems are built together. I communicate proactively and contribute to a healthy team culture.</p>
+    </div>
+  </div>
+  <div class="highlight-box">"Good cloud architecture is invisible — until the day it saves you."</div>
+</section>
+
+<div class="divider"></div>
+
+<section id="skills">
+  <div class="eyebrow">Technical skills</div>
+  <h2>What I work with</h2>
+  <p class="section-intro">Skills built through hands-on practice and real projects.</p>
+  <div class="skills-table">
+    <div class="skill-row">
+      <span class="skill-name">AWS Cloud</span>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:55%"></div></div>
+      <span class="skill-label">Basic</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">HTML</span>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:50%"></div></div>
+      <span class="skill-label">Basic</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">CSS</span>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:50%"></div></div>
+      <span class="skill-label">Basic</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Python</span>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:45%"></div></div>
+      <span class="skill-label">Basic</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="projects">
+  <div class="eyebrow">Selected projects</div>
+  <h2>Things I've built</h2>
+  <p class="section-intro">A few things I'm proud of working on.</p>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div>
+        <div class="proj-tag">Cloud</div>
+        <div class="proj-title">AWS cloud deployment</div>
+        <p class="proj-desc">Deployed a web application on AWS using EC2 and S3 at ITDose. Managed cloud infrastructure, storage buckets, and basic server configuration.</p>
+        <div class="proj-tags"><span class="tag">AWS</span><span class="tag">EC2</span><span class="tag">S3</span></div>
+      </div>
+      <div class="proj-icon"><i class="ti ti-cloud" aria-hidden="true"></i></div>
+    </div>
+    <div class="project-card">
+      <div>
+        <div class="proj-tag">Web project</div>
+        <div class="proj-title">Personal webpage</div>
+        <p class="proj-desc">Designed and built a personal webpage using HTML and CSS. Focused on clean layout, responsive design, and good visual structure.</p>
+        <div class="proj-tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+      </div>
+      <div class="proj-icon"><i class="ti ti-world" aria-hidden="true"></i></div>
+    </div>
+    <div class="project-card">
+      <div>
+        <div class="proj-tag">Python script</div>
+        <div class="proj-title">Automation script</div>
+        <p class="proj-desc">Built a Python script to automate a repetitive task, saving manual effort and reducing human error.</p>
+        <div class="proj-tags"><span class="tag">Python</span></div>
+      </div>
+      <div class="proj-icon"><i class="ti ti-terminal" aria-hidden="true"></i></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="experience">
+  <div class="eyebrow">Work experience</div>
+  <h2>Where I've been</h2>
+  <p class="section-intro">My professional journey so far.</p>
+  <div>
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">AWS Cloud Engineer</div>
+          <div class="exp-company">ITDose</div>
+          <div class="exp-duration">1 Year Experience</div>
+        </div>
+        <div class="exp-date">2025 – 2026</div>
+      </div>
+      <p class="exp-desc">Working as an AWS Cloud Engineer at ITDose. Responsible for cloud infrastructure management, deployments on AWS, and supporting the team with cloud-related tasks and solutions.</p>
+    </div>
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">B.Tech — Computer Science</div>
+          <div class="exp-company">Your College Name here</div>
+        </div>
+        <div class="exp-date">2019 – 2024</div>
+      </div>
+      <p class="exp-desc">Completed B.Tech in Computer Science. Studied core subjects including networking, cloud basics, web development, and data structures. Built multiple projects during coursework.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="contact" style="padding-bottom:3rem">
+  <div class="cta-box">
+    <div class="eyebrow" style="color:var(--rust-light)">Let's talk</div>
+    <h2>Open to the right opportunity</h2>
+    <p>AWS Cloud Engineer with 1 year of experience — ready for the next challenge. Let's connect!</p>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:ashishjaiswalp@422gmail.com">
+        <i class="ti ti-mail" aria-hidden="true"></i> ashishjaiswalp@422gmail.com
+      </a>
+      <a class="contact-link" href="https://www.linkedin.com/in/ashish-jaiswal-882703291" target="_blank">
+        <i class="ti ti-brand-linkedin" aria-hidden="true"></i> LinkedIn
+      </a>
+      <a class="contact-link" href="https://github.com/ashujai" target="_blank">
+        <i class="ti ti-brand-github" aria-hidden="true"></i> GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Ashish Jaiswal · AWS Cloud Engineer
+</footer>
+
+</body>
+</html>
